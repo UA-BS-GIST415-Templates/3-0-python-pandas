@@ -1,59 +1,95 @@
-# Python Programming with Pandas
-## Assignment
-## Worth: 40 points
+# Assignment: Python Programming with Pandas
+## Worth: 40 Points
 
-In this assignment you will learn about the `pandas` library. You will learn how to construct, inspect, and manipulate `pandas` `DataFrame`s as well as query them, summarize them, and join them with other `DataFrames`.
+## Overview
 
-_If you are new to python programming, watch this 60-minute tutorial to help get started: [Learn Python in One Hour](https://www.youtube.com/watch?v=kqtD5dpn9C8&ab_channel=ProgrammingwithMosh)_
+`pandas` is the foundational Python library for working with tabular data. If you have ever worked with a QGIS attribute table, an Excel spreadsheet, or a CSV file, the pandas `DataFrame` will feel immediately familiar — it is the same concept in Python, with powerful tools for filtering, grouping, sorting, plotting, and joining data. Because `geopandas` (used in the next assignment) is built directly on top of pandas, mastering pandas first makes everything that follows significantly easier.
 
-### Background
-[`pandas`](https://pandas.pydata.org/pandas-docs/stable/index.html) is an open source, BSD-licensed library providing high-performance, easy-to-use data structures and data analysis tools for the Python programming language. For open source vector-based GIS, pandas provides a fundamental data model for describing vector data; namely, the [`DataFrame`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html). `panda`'s `DataFrame` class provides a structure for `Two-dimensional, size-mutable, potentially heterogeneous tabular data`. Does that sound familiar? This is essentially an attribute table, but without the spatial component. There is a spatial extension for the data frame but it will serve us better to explore the non-spatial `DataFrame` first, learn its usage, and understand how to manipulate, join, and query data that are stored in `DataFrame`s.
+## Prerequisites
 
-For this assignment we will be following lessons Hernan Rojas provided for us at https://bitbucket.org/hrojas/learn-pandas/src/master/.
+### Install Anaconda
+Download and install **Anaconda** (Python 3.x, 64-bit) from [anaconda.com/download](https://www.anaconda.com/download). This bundles Python, the `conda` package manager, Spyder IDE, and Jupyter Notebook all in one installer.
 
-#### Anaconda and Spyder
-Python relies on libraries that extend the basic functionality. These libraries are installed and managed primarily by two different methods. `pip` may be more familiar to you if you have used python previously. `conda` is what we will use because it manages dependencies better and the conda library repos (aka `channels`) support the geospatial libraries better than `pip`'s `PyPi`. You can download Anaconda for your relevant operating system from [https://www.anaconda.com/](https://www.anaconda.com/)
+> **Why Anaconda instead of plain Python + pip?** Geospatial libraries like `geopandas` and `rasterio` have complex compiled C/C++ dependencies that `pip` often fails to install correctly. `conda` resolves these dependencies reliably and is the standard approach for scientific Python.
 
-#### Integrated Development Environment (IDE) - Spyder
-When developing code or working with structured files in HTML, JSON, YAML, etc., it is helpful to use a special type of text editor that does syntax highlighting as well as more advanced functions such as being able to complete typing commands or variables because they are context-aware as well as have integrations with runtimes. For this class we will be using `Spyder`, an IDE for Python that includes smart editing, integrated runtime, and a variable explorer, allowing you to visually inspect your variables as you are running through your program. Like the geospatial libraries, this is a python library with its own dependencies and I have wrapped it up in the same docker container. Since it is a Graphical User Interface (GUI), it has special requirements for building windows and interacting with your mouse and keyboard that are slightly morecomplicated running through docker so we are going to be running them inside a browser. 
+### Create a Geospatial Conda Environment
+Open **Anaconda Navigator** → **Environments** → **Create**. Name it `geo37` and select the latest available Python 3.x. Once created, search for and install `pandas` and `matplotlib` in that environment. You will add `geopandas` and `rasterio` in the assignments that follow.
 
+> Environments keep package versions isolated so one project cannot break another. You will reuse `geo37` throughout Module 3.
 
-### Lessons
+### Launch Spyder
+In Anaconda Navigator, select the `geo37` environment from the dropdown, then go to **Home** and click **Launch** under Spyder. Spyder's three-panel layout — code editor (left), variable explorer (top right), interactive Python console (bottom right) — lets you build programs line by line and inspect your DataFrames visually as you write code.
 
-_Note that these lessons are in context of a jupyter notebook, wherein plots and maps can be rendered inline with the code. Since, for this
-assignment we are using Spyder, we need to ignore the directives about adding this line:
-``` 
-# Do not include this line when plotting in spyder
-%matplotlib inline
-```
+## Deliverables
 
-#### Lesson 1
-Follow the following tutorial and submit a screenshot named `lesson1.png` showing your spyder desktop at the last step. It should show the graph and the most popular name.
-- https://nbviewer.org/urls/bitbucket.org/hrojas/learn-pandas/raw/master/lessons/01%20-%20Lesson.ipynb
+Submit a Pull Request from a branch named `pandas` → `master`. Your branch must contain:
 
-#### Lesson 2
-Follow the following tutorial and submit a screenshot named `lesson2.png` showing your spyder desktop at the last step. It should show a table of names sorted by births and the associated graph.
-- https://nbviewer.org/urls/bitbucket.org/hrojas/learn-pandas/raw/master/lessons/02%20-%20Lesson.ipynb
+| File | Points |
+|------|--------|
+| `lesson1.png` | 8 pts |
+| `lesson2.png` | 8 pts |
+| `lesson3.png` | 8 pts |
+| `lesson4.png` | 8 pts |
+| `lesson5.png` | 8 pts |
 
-#### Lesson 3
-Follow the following tutorial and submit a screenshot named `lesson3.png` showing your spyder desktop at the last step. It should show a figure containing the graph showing all 4 states.
-- https://nbviewer.org/urls/bitbucket.org/hrojas/learn-pandas/raw/master/lessons/03%20-%20Lesson.ipynb
+Each screenshot should show your full Spyder workspace (code + variable explorer + console output) at the final step of the lesson.
 
-#### Lesson 4
-Follow the following tutorial and submit a screenshot named `lesson4.png` showing your spyder desktop at the last step. It should show the last 5 records ot `df`.
-- https://nbviewer.org/urls/bitbucket.org/hrojas/learn-pandas/raw/master/lessons/04%20-%20Lesson.ipynb
+---
 
-#### Lesson 5
-Follow the following tutorial and submit a screenshot named `lesson5.png` showing your spyder desktop at the last step. Show the output of letterone without the index.
-- https://nbviewer.org/urls/bitbucket.org/hrojas/learn-pandas/raw/master/lessons/05%20-%20Lesson.ipynb
+## Lessons
 
+All five lessons use a historical U.S. baby name dataset and build your pandas skills progressively. Work through each one in Spyder.
 
-### Deliverable
-You should have 5 screenshots `8 points each`:
-- `lesson1.png`
-- `lesson2.png`
-- `lesson3.png`
-- `lesson4.png`
-- `lesson5.png`
- 
-Include those in a branch named `pandas` and submit a `Pull request` to merge with `master`. Do not merge!
+> **Critical note:** The lessons were written for Jupyter Notebooks and include the line `%matplotlib inline`. **Do not include this line in Spyder** — it will cause a syntax error. Plots open in a separate window in Spyder automatically. Skip that line whenever you see it.
+
+### Lesson 1 — Loading Data and Basic Exploration
+**[Lesson 01 Tutorial](https://nbviewer.org/urls/bitbucket.org/hrojas/learn-pandas/raw/master/lessons/01%20-%20Lesson.ipynb)**
+
+Skills: `pd.read_csv()`, `.head()`, `.tail()`, `.sort_values()`, basic `.plot()`
+
+**Screenshot `lesson1.png`:** Spyder desktop at the final step showing the bar graph of the most popular name.
+
+### Lesson 2 — Filtering and Sorting
+**[Lesson 02 Tutorial](https://nbviewer.org/urls/bitbucket.org/hrojas/learn-pandas/raw/master/lessons/02%20-%20Lesson.ipynb)**
+
+Skills: boolean indexing (`df[df['year'] == 2000]`), chaining conditions, sorting filtered results.
+
+**Screenshot `lesson2.png`:** Spyder desktop showing the sorted table of names by births and the associated graph.
+
+### Lesson 3 — Grouping and Aggregation
+**[Lesson 03 Tutorial](https://nbviewer.org/urls/bitbucket.org/hrojas/learn-pandas/raw/master/lessons/03%20-%20Lesson.ipynb)**
+
+Skills: `.groupby()`, `.sum()`, `.mean()`, plotting multiple groups on one figure with subplots.
+
+**Screenshot `lesson3.png`:** Spyder desktop showing the figure with all four state lines plotted.
+
+### Lesson 4 — Multi-Index and Advanced Selection
+**[Lesson 04 Tutorial](https://nbviewer.org/urls/bitbucket.org/hrojas/learn-pandas/raw/master/lessons/04%20-%20Lesson.ipynb)**
+
+Skills: `.set_index()` for multi-level indexes, `.loc[]` for label-based selection, hierarchical data.
+
+**Screenshot `lesson4.png`:** Spyder desktop showing the last 5 records of the DataFrame (`df.tail()`).
+
+### Lesson 5 — Merging DataFrames
+**[Lesson 05 Tutorial](https://nbviewer.org/urls/bitbucket.org/hrojas/learn-pandas/raw/master/lessons/05%20-%20Lesson.ipynb)**
+
+Skills: `.merge()` to join two DataFrames on a shared key — the pandas equivalent of a table join in SQL or QGIS. Resetting indexes, cleaning output.
+
+**Screenshot `lesson5.png`:** Spyder desktop showing the `letterone` DataFrame printed without the row index.
+
+---
+
+## Submission
+
+1. Save all five screenshots into the `pandas` branch of your local repository
+2. Commit: `Add all five pandas lesson screenshots`
+3. Push and open a Pull Request from `pandas` → `master`
+4. Do NOT merge — leave the PR open for instructor review
+
+## Troubleshooting
+
+| Problem | Solution |
+|---------|----------|
+| `ModuleNotFoundError: No module named 'pandas'` | Launch Spyder from the `geo37` environment in Anaconda Navigator, not the base environment |
+| Tutorial page will not load | Search GitHub for "hrojas learn-pandas" — the lessons are mirrored in multiple places |
+| Plot window opens and closes immediately | Add `import matplotlib.pyplot as plt` at the top and `plt.show()` at the end of your script |
